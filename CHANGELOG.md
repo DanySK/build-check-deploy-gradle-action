@@ -1,3 +1,21 @@
+## [4.0.53](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.52...4.0.53) (2026-12-22)
+
+### Dependency updates
+
+* **core-deps:** update gradle/actions action to v6.5.0 ([#1066](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1066)) ([60aedbc](https://github.com/DanySK/build-check-deploy-gradle-action/commit/60aedbcd004e61550a2a43d6c5e29a334bb15270))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.159 ([#1060](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1060)) ([58366ae](https://github.com/DanySK/build-check-deploy-gradle-action/commit/58366ae14ca270ee969a84e8bf3bdefab3746676))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.160 ([#1062](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1062)) ([1426f8a](https://github.com/DanySK/build-check-deploy-gradle-action/commit/1426f8a58ecb6c33814ef95df998c78accda7e9c))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.167 ([#1063](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1063)) ([93f07a0](https://github.com/DanySK/build-check-deploy-gradle-action/commit/93f07a0405ffcff57f70166786d09dbe5ad109aa))
+* **deps:** update node.js to 26.14 ([#1067](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1067)) ([ba534be](https://github.com/DanySK/build-check-deploy-gradle-action/commit/ba534be728d771f0ce506535c5c055b87734a554))
+
+### Build and continuous integration
+
+* **deps:** update actions/setup-node action to v7.2.0 ([#1069](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1069)) ([00cfc63](https://github.com/DanySK/build-check-deploy-gradle-action/commit/00cfc638581339e6533c75cbaac0d483d709f098))
+* **deps:** update danysk/template-for-gradle-plugins action to v2.1.19 ([#1061](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1061)) ([4603e1a](https://github.com/DanySK/build-check-deploy-gradle-action/commit/4603e1af59039aa9abbbe1839e65deff442bf374))
+* **deps:** update danysk/template-for-gradle-plugins action to v2.1.20 ([6910668](https://github.com/DanySK/build-check-deploy-gradle-action/commit/69106683acc021fb2cc97be5727408ead0727767))
+* **deps:** update danysk/template-for-kotlin-multiplatform-projects action to v0.3.16 ([#1065](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1065)) ([8bbebdb](https://github.com/DanySK/build-check-deploy-gradle-action/commit/8bbebdb491ddc966e810c7a7f41bb8fd1d2eef70))
+* **deps:** update danysk/template-for-kotlin-multiplatform-projects action to v0.4.0 ([#1070](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1070)) ([e6b8c49](https://github.com/DanySK/build-check-deploy-gradle-action/commit/e6b8c497cc5ea2e37d71a184e35b44c5650fa1f5))
+
 ## [4.0.52](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.51...4.0.52) (2026-11-14)
 
 ### Dependency updates
