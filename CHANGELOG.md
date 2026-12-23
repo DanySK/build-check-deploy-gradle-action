@@ -1,3 +1,10 @@
+## [4.0.54](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.53...4.0.54) (2026-12-23)
+
+### Dependency updates
+
+* **core-deps:** update codecov/codecov-action action to v7.2.0 ([#1071](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1071)) ([04ae65e](https://github.com/DanySK/build-check-deploy-gradle-action/commit/04ae65e6453b3045b64b321829e7bcc663fb4f9f))
+* **deps:** update node.js to 26.15 ([#1068](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1068)) ([3742a76](https://github.com/DanySK/build-check-deploy-gradle-action/commit/3742a76a60d4d77441358ae948270db87886c33c))
+
 ## [4.0.53](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.52...4.0.53) (2026-12-22)
 
 ### Dependency updates
