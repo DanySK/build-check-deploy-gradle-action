@@ -50,8 +50,8 @@ inputs:
     default: "./gradlew --stop"
     required: false
   java-distribution:
-    description: 'The Java distrbutor to use'
-    default: "temurin"
+    description: 'The Java distributors to use, separated by commas or spaces (at most three). They are tried in order: each one is used only if the previous ones could not be set up'
+    default: "temurin, zulu, corretto"
     required: false
   java-version:
     description: 'The Java version to use'
@@ -132,10 +132,27 @@ runs:
     - name: Validate the Gradle Wrapper
       if: inputs.should-validate-wrapper == 'true'
       uses: gradle/actions/wrapper-validation@v6.5.0
-    - name: Setup Java
+    - name: Select the Java distributors
+      id: java-distributions
+      shell: bash
+      env:
+        DISTRIBUTIONS: ${{ inputs.java-distribution }}
+      run: |
+        read -r -d '' -a distributors <<< "${DISTRIBUTIONS//,/ }" || true
+        if [ "${#distributors[@]}" -lt 1 ] || [ "${#distributors[@]}" -gt 3 ]; then
+          echo "::error title=Invalid java-distribution::Expected one to three Java distributors, got ${#distributors[@]}: '$DISTRIBUTIONS'"
+          exit 1
+        fi
+        for i in "${!distributors[@]}"; do
+          echo "distributor-$((i + 1))=${distributors[$i]}" >> "$GITHUB_OUTPUT"
+        done
+    # Composite actions cannot loop over steps that use other actions, hence the repetition.
+    - name: Setup Java (distributor 1)
+      id: setup-java-1
+      continue-on-error: true
       uses: actions/setup-java@v6.3.0
       with:
-        distribution: ${{ inputs.java-distribution }}
+        distribution: ${{ steps.java-distributions.outputs.distributor-1 }}
         java-version: ${{ inputs.java-version }}
         # Apache Maven Configuration
         server-id: ossrh
@@ -143,6 +160,46 @@ runs:
         server-password: MAVEN_CENTRAL_PASSWORD
         gpg-private-key: ${{ inputs.signing-key }}
         gpg-passphrase: SIGNING_PASSWORD
+    - name: Setup Java (distributor 2)
+      id: setup-java-2
+      if: steps.setup-java-1.outcome == 'failure' && steps.java-distributions.outputs.distributor-2 != ''
+      continue-on-error: true
+      uses: actions/setup-java@v6.3.0
+      with:
+        distribution: ${{ steps.java-distributions.outputs.distributor-2 }}
+        java-version: ${{ inputs.java-version }}
+        # Apache Maven Configuration
+        server-id: ossrh
+        server-username: MAVEN_CENTRAL_USERNAME
+        server-password: MAVEN_CENTRAL_PASSWORD
+        gpg-private-key: ${{ inputs.signing-key }}
+        gpg-passphrase: SIGNING_PASSWORD
+    - name: Setup Java (distributor 3)
+      id: setup-java-3
+      if: steps.setup-java-2.outcome == 'failure' && steps.java-distributions.outputs.distributor-3 != ''
+      continue-on-error: true
+      uses: actions/setup-java@v6.3.0
+      with:
+        distribution: ${{ steps.java-distributions.outputs.distributor-3 }}
+        java-version: ${{ inputs.java-version }}
+        # Apache Maven Configuration
+        server-id: ossrh
+        server-username: MAVEN_CENTRAL_USERNAME
+        server-password: MAVEN_CENTRAL_PASSWORD
+        gpg-private-key: ${{ inputs.signing-key }}
+        gpg-passphrase: SIGNING_PASSWORD
+    - name: Verify that Java has been set up
+      if: >-
+        steps.setup-java-1.outcome != 'success'
+        && steps.setup-java-2.outcome != 'success'
+        && steps.setup-java-3.outcome != 'success'
+      shell: bash
+      env:
+        DISTRIBUTIONS: ${{ inputs.java-distribution }}
+        JAVA_VERSION: ${{ inputs.java-version }}
+      run: |
+        echo "::error title=Java setup failed::Java $JAVA_VERSION could not be set up from any of: $DISTRIBUTIONS"
+        exit 1
     - name: Configure the Windows Pagefile
       if: ${{ runner.os == 'Windows' }}
       uses: al-cheb/configure-pagefile-action@v1.5

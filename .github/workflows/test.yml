@@ -106,6 +106,26 @@ jobs:
           should-validate-wrapper: false
           enable-cache: false
           should-run-codecov: false
+      - uses: ./action
+        id: java-fallback
+        continue-on-error: true
+        with:
+          java-distribution: not-a-distributor, zulu
+          build-command: java -XshowSettings:properties -version 2>&1 | grep -i 'java.vendor = Azul'
+          check-command: true
+          should-validate-wrapper: false
+          enable-cache: false
+          should-run-codecov: false
+      - uses: ./action
+        id: no-java
+        continue-on-error: true
+        with:
+          java-distribution: not-a-distributor not-a-distributor-either
+          build-command: touch built-without-java
+          check-command: true
+          should-validate-wrapper: false
+          enable-cache: false
+          should-run-codecov: false
       - name: Result
         if: always()
         run: |
@@ -119,6 +139,11 @@ jobs:
           echo "It ran for $(cat false-true) attempts, they should be 2"
           [ "$(cat false-true)" = '2' ]
           echo "they are."
+          [ '${{ steps.java-fallback.outcome }}' = 'success' ]
+          echo "java-fallback used the second distributor"
+          [ '${{ steps.no-java.outcome }}' = 'failure' ]
+          [ ! -f built-without-java ]
+          echo "no-java failed before building"
   release:
     if: github.event_name == 'push'
     needs:
