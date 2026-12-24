@@ -4,7 +4,7 @@ A highly configurable composite action taking care of running a complete CI pipe
 
 The workflow is the following:
 
-1. Setup java at the version specified by the input parameter `java-version` from the distributor `java-distribution`, configuring also the information for Maven by populating the server username using input `maven-central-username`, the server password using `maven-central-password`, the gpg private key using `signing-key`, and the gpg passphrase using `signing-password`.
+1. Setup java at the version specified by the input parameter `java-version` from the first working distributor in `java-distribution` (up to three, separated by commas or spaces, tried in order), configuring also the information for Maven by populating the server username using input `maven-central-username`, the server password using `maven-central-password`, the gpg private key using `signing-key`, and the gpg passphrase using `signing-password`.
 0. If the runner is Windows, configure the page file
 0. Enable caching for gradle
 0. Run `pre-build-command` inside `working-directory`
@@ -39,7 +39,7 @@ jobs:
           retries-on-failure: 2
           wait-between-retries: 5
           gradle-termination-command: ./gradlew --stop
-          java-distribution: temurin
+          java-distribution: temurin, zulu, corretto
           java-version: '17'
           should-run-codecov: true
           should-deploy: false
