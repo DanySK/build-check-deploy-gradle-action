@@ -1,3 +1,9 @@
+## [4.1.0](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.54...4.1.0) (2026-12-24)
+
+### Features
+
+* accept an ordered list of Java distributors, falling back when one is unavailable ([#1072](https://github.com/DanySK/build-check-deploy-gradle-action/issues/1072)) ([7f8f281](https://github.com/DanySK/build-check-deploy-gradle-action/commit/7f8f28184521075a8922611d39c4ed9ce9e7a32f))
+
 ## [4.0.54](https://github.com/DanySK/build-check-deploy-gradle-action/compare/4.0.53...4.0.54) (2026-12-23)
 
 ### Dependency updates
